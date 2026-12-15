@@ -422,6 +422,106 @@ main,
   text-align: center;
 }
 
+.cart-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.cart-section h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+
+#cart {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-empty {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--surface);
+}
+
+.cart-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item-details,
+.cart-quantity-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cart-product-name {
+  font-weight: 750;
+}
+
+.cart-product-price {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-quantity-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cart-quantity-input {
+  width: 5rem;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-remove-button {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.cart-remove-button:hover {
+  border-color: var(--blue);
+  color: var(--blue-deep);
+}
+
+#summary {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
 .site-footer {
   display: flex;
   min-height: 76px;
@@ -540,6 +640,15 @@ main,
     grid-column: 1 / -1;
     justify-self: start;
     max-width: 100%;
+  }
+
+  .cart-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .cart-item-details {
+    grid-column: 1 / -1;
   }
 }
 
