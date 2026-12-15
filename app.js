@@ -131,8 +131,15 @@ function renderCart() {
     quantityInput.max = "99";
     quantityInput.step = "1";
     quantityInput.value = String(cartItem.quantity);
-    quantityInput.addEventListener("change", () => {
+    const commitQuantity = () => {
       update(() => setQuantity(state.cart, cartItem.productId, Number(quantityInput.value)));
+    };
+    quantityInput.addEventListener("change", commitQuantity);
+    quantityInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        commitQuantity();
+      }
     });
     quantityField.append(quantityLabel, quantityInput);
 
