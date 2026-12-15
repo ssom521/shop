@@ -8,7 +8,6 @@
   --blue: #2159c7;
   --blue-deep: #173d91;
   --lime: #d8ed65;
-  --focus: #e55e3c;
   --font: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
 
@@ -43,8 +42,8 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
 }
 
 .skip-link {
@@ -266,7 +265,7 @@ main,
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
   margin: 0;
   padding: 0;
@@ -333,7 +332,8 @@ main,
   font: inherit;
   font-size: 0.8rem;
   font-weight: 750;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
@@ -365,6 +365,12 @@ main,
   font-weight: 800;
 }
 
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
   .welcome {
     grid-template-columns: 1fr 0.8fr;
@@ -372,10 +378,6 @@ main,
 
   .welcome-copy {
     padding: 2rem;
-  }
-
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -440,14 +442,12 @@ main,
   }
 
   .products {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.9rem;
   }
 
   .product-card {
-    display: grid;
-    grid-template-columns: 38% 1fr;
-    align-items: stretch;
+    display: block;
   }
 
   .product-art {
@@ -461,6 +461,12 @@ main,
 
   .product-info {
     padding: 1rem;
+  }
+
+  .add-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
   }
 }
 
