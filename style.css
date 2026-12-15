@@ -264,7 +264,7 @@ main,
   font-variant-numeric: tabular-nums;
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
@@ -323,15 +323,17 @@ main,
 }
 
 .add-button {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
   border: 0;
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--blue);
   color: white;
   cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 750;
+  white-space: nowrap;
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
@@ -340,45 +342,11 @@ main,
   background: var(--blue-deep);
 }
 
-.add-button svg {
-  width: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-width: 2;
-}
-
-.catalog-message {
-  grid-column: 1 / -1;
-  padding: 2rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  text-align: center;
-}
-
-.catalog-message--error {
-  color: #8e2c1c;
-}
-
-.retry-button {
-  margin-left: 0.5rem;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
-  color: var(--blue-deep);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.catalog-feedback {
+.catalog #message {
   min-height: 1.6em;
   margin: 0.8rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  text-align: center;
 }
 
 .site-footer {
@@ -406,7 +374,7 @@ main,
     padding: 2rem;
   }
 
-  .product-grid {
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -471,7 +439,7 @@ main,
     font-size: 0.9rem;
   }
 
-  .product-grid {
+  .products {
     grid-template-columns: 1fr;
     gap: 0.9rem;
   }

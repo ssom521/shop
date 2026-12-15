@@ -45,7 +45,7 @@
         </div>
       </section>
 
-      <section class="catalog" id="products" aria-labelledby="products-title">
+      <section class="catalog" aria-labelledby="products-title">
         <div class="catalog-heading">
           <div>
             <h2 id="products-title">상품을 둘러보세요</h2>
@@ -53,10 +53,8 @@
           </div>
           <span class="product-total" id="product-total" aria-live="polite"></span>
         </div>
-        <ul class="product-grid" id="product-list" aria-busy="true">
-          <li class="catalog-message">상품을 불러오는 중입니다.</li>
-        </ul>
-        <p class="catalog-feedback" id="catalog-feedback" role="status" aria-live="polite"></p>
+        <ul id="products" class="products" aria-busy="true"></ul>
+        <p id="message" role="status" aria-live="polite"></p>
       </section>
     </main>
 
