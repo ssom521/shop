@@ -1,4 +1,4 @@
-import { addItem, removeItem, setQuantity } from "./cart.js";
+import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 import { filterProducts } from "./search.js";
 
 const productList = document.querySelector("#products");
@@ -72,7 +72,6 @@ function update(change) {
   try {
     state.cart = change();
     message.textContent = "";
-    renderCart();
   } catch (error) {
     if (!(error instanceof RangeError)) {
       throw error;
@@ -80,15 +79,17 @@ function update(change) {
 
     message.textContent = `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`;
   }
+
+  renderCart();
 }
 
 function renderCart() {
   cartList.replaceChildren();
-  summary.textContent = "";
 
-  const quantityCount = state.cart.reduce((total, item) => total + item.quantity, 0);
-  cartCount.textContent = String(quantityCount);
-  cartLink.setAttribute("aria-label", `장바구니, ${quantityCount}개`);
+  const totals = summarize(state.cart, originalProducts ?? []);
+  summary.textContent = `소계 ${numberFormat.format(totals.subtotal)}원 · 배송비 ${numberFormat.format(totals.shipping)}원 · 합계 ${numberFormat.format(totals.payable)}원`;
+  cartCount.textContent = String(state.cart.length);
+  cartLink.setAttribute("aria-label", `장바구니, ${state.cart.length}개`);
 
   if (state.cart.length === 0) {
     const emptyItem = document.createElement("li");
