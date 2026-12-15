@@ -263,6 +263,79 @@ main,
   font-variant-numeric: tabular-nums;
 }
 
+.search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px auto;
+  align-items: end;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.search-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.search-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.search-submit,
+.search-reset {
+  min-height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.search-submit {
+  display: grid;
+  width: 44px;
+  place-items: center;
+  border: 0;
+  background: var(--blue);
+  color: white;
+  transition: background-color 160ms ease;
+}
+
+.search-submit:hover {
+  background: var(--blue-deep);
+}
+
+.search-submit svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.search-reset {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.search-reset:hover {
+  background: var(--paper);
+}
+
 .products {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
