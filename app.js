@@ -1,5 +1,6 @@
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 import { filterProducts } from "./search.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const productTotal = document.querySelector("#product-total");
@@ -71,6 +72,7 @@ function createProductCard(product) {
 function update(change) {
   try {
     state.cart = change();
+    saveCart(localStorage, state.cart);
     message.textContent = "";
   } catch (error) {
     if (!(error instanceof RangeError)) {
@@ -213,6 +215,12 @@ async function loadProducts() {
 
     originalProducts = data.filter(isDisplayableProduct);
     renderProducts(currentQuery);
+    const restoredCart = loadCart(localStorage, originalProducts);
+    state.cart = restoredCart.cart;
+    if (restoredCart.warning) {
+      message.textContent = restoredCart.warning;
+    }
+    renderCart();
   } catch (error) {
     console.error("상품 데이터를 불러오지 못했습니다.", error);
     message.textContent = "상품 데이터를 불러오지 못했습니다.";
