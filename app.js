@@ -1,4 +1,4 @@
-import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import { addItem, removeItem, summarize } from "./cart.js";
 import { filterProducts } from "./search.js";
 import { loadCart, saveCart } from "./storage.js";
 
@@ -136,7 +136,13 @@ function renderCart() {
     quantityInput.step = "1";
     quantityInput.value = String(cartItem.quantity);
     const commitQuantity = () => {
-      update(() => setQuantity(state.cart, cartItem.productId, Number(quantityInput.value)));
+      update(() => {
+        const item = state.cart.find((item) => item.productId === cartItem.productId);
+        if (item) {
+          item.quantity = parseInt(quantityInput.value, 10);
+        }
+        return state.cart;
+      });
     };
     quantityInput.addEventListener("change", commitQuantity);
     quantityInput.addEventListener("keydown", (event) => {
