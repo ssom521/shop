@@ -1,5 +1,82 @@
 [
-  { "id": "P01", "name": "머그컵", "price": 12000 },
-  { "id": "P02", "name": "에코백", "price": 18000 },
-  { "id": "P03", "name": "노트", "price": 5000 }
+  {
+    "id": "P01", "name": "머그컵", "price": 12000,
+    "category": "키친", "image": "images/mug_photo.png",
+    "description": "크림색 안쪽과 차분한 세이지 빛이 어우러진 머그컵입니다. 둥근 손잡이에 손을 걸고 아침의 첫 잔을 즐겨 보세요."
+  },
+  {
+    "id": "P04", "name": "버섯 무드등", "price": 42000,
+    "category": "리빙", "image": "images/lamp.jpg",
+    "description": "둥근 갓 아래로 따뜻한 빛이 퍼지는 크림색 무드등입니다. 침대 곁이나 작은 선반 위에 놓아 보세요."
+  },
+  {
+    "id": "P05", "name": "올리브 유리 화병", "price": 24000,
+    "category": "리빙", "image": "images/vase.jpg",
+    "description": "둥근 몸체와 좁은 목이 이어지는 올리브색 화병입니다. 햇빛이 드는 창가에 잎이 긴 가지 한 줄기와 함께 놓아 보세요."
+  },
+  {
+    "id": "P06", "name": "스트라이프 쿠션", "price": 26000,
+    "category": "리빙", "image": "images/cushion.jpg",
+    "description": "아이보리 바탕에 가느다란 갈색 줄무늬가 있는 쿠션입니다. 자주 앉는 의자나 침대 머리맡에 두기 좋습니다."
+  },
+  {
+    "id": "P07", "name": "앰버 찻잔과 받침", "price": 16000,
+    "category": "키친", "image": "images/teacup.jpg",
+    "description": "호박빛 유리 찻잔과 같은 빛깔의 받침을 한 쌍으로 구성했습니다. 차를 따를 때마다 빛에 비치는 색을 감상해 보세요."
+  },
+  {
+    "id": "P03", "name": "노트", "price": 5000,
+    "category": "문구", "image": "images/note_photo.png",
+    "description": "살구색 표지에 연한 초록색 밴드를 더한 노트입니다. 장보기 목록부터 잠들기 전 떠오른 생각까지 한 권에 담아 보세요."
+  },
+  {
+    "id": "P08", "name": "리드 방향제", "price": 19000,
+    "category": "리빙", "image": "images/diffuser.jpg",
+    "description": "갈색 유리병과 가느다란 스틱으로 구성한 방향제입니다. 현관 선반이나 거실 한쪽에 작은 오브제처럼 두어 보세요."
+  },
+  {
+    "id": "P02", "name": "에코백", "price": 18000,
+    "category": "데일리", "image": "images/tote.jpg",
+    "description": "긴 손잡이를 달아 어깨에 멜 수 있는 내추럴 컬러 에코백입니다. 현관에 걸어 두었다가 동네 산책이나 장을 볼 때 챙겨 보세요."
+  },
+  {
+    "id": "P09", "name": "1인 도자기 식기 세트", "price": 22000,
+    "category": "키친", "image": "images/bowls.jpg",
+    "description": "밝은 크림색과 오트밀색 그릇을 하나씩 담았습니다. 크기가 다른 두 그릇은 식사 후 포개어 보관할 수 있습니다."
+  },
+  {
+    "id": "P10", "name": "블루 라인 접시 세트", "price": 21000,
+    "category": "키친", "image": "images/plates.jpg",
+    "description": "파란 테두리로 마무리한 두 가지 크기의 접시입니다. 작은 접시에는 과일을, 큰 접시에는 한 끼 식사를 담아 보세요."
+  },
+  {
+    "id": "P11", "name": "원형 방석", "price": 17000,
+    "category": "리빙", "image": "images/seat-pad.jpg",
+    "description": "따뜻한 베이지색 원형 방석입니다. 도톰하게 누빈 표면과 둥근 모서리가 작은 의자나 낮은 좌탁에 잘 어울립니다."
+  },
+  {
+    "id": "P12", "name": "세이지 칫솔", "price": 3500,
+    "category": "데일리", "image": "images/toothbrush.jpg",
+    "description": "연한 세이지색 손잡이에 흰색 모를 더한 칫솔입니다. 세면대 위에 차분한 초록빛을 들여 보세요."
+  },
+  {
+    "id": "P13", "name": "오크 미니 책상", "price": 158000,
+    "category": "리빙", "image": "images/desk.jpg",
+    "description": "밝은 나뭇결과 얇은 서랍 한 칸이 돋보이는 작은 책상입니다. 창가 한쪽에 글을 쓰고 책을 읽는 자리를 마련해 보세요."
+  },
+  {
+    "id": "P14", "name": "월넛 연필꽂이", "price": 14000,
+    "category": "문구", "image": "images/pencil-cup.jpg",
+    "description": "짙은 나뭇결이 보이는 사각 연필꽂이입니다. 책상 모서리에 놓고 손이 자주 가는 펜과 연필을 한곳에 모아 보세요."
+  },
+  {
+    "id": "P15", "name": "실버 볼펜", "price": 6500,
+    "category": "문구", "image": "images/pen.jpg",
+    "description": "은은한 광택이 감도는 은색 볼펜입니다. 옆면의 클립을 노트 표지에 끼워 함께 가지고 다녀 보세요."
+  },
+  {
+    "id": "P16", "name": "블루 파우치", "price": 9000,
+    "category": "데일리", "image": "images/pouch_photo.png",
+    "description": "차분한 파란색 원단에 크림색 지퍼를 더한 파우치입니다. 가방 속 작은 소지품을 나누어 담기 좋습니다."
+  }
 ]

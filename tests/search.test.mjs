@@ -16,6 +16,11 @@ test("앞뒤 공백이 있어도 일치하는 상품을 찾음", () => {
   assert.deepEqual(filterProducts(products, " 머그 "), [products[0]]);
 });
 
+test("상품명과 검색어의 띄어쓰기가 달라도 찾음", () => {
+  const holder = { name: "월넛 연필꽂이" };
+  assert.deepEqual(filterProducts([holder], "월넛연필 꽂이"), [holder]);
+});
+
 test("일치하는 상품이 없으면 빈 배열", () => {
   assert.deepEqual(filterProducts(products, "우산"), []);
 });
