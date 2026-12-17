@@ -1,7 +1,7 @@
 // tests/cart.test.mjs : 장바구니와 가격 계산 테스트  
 import test from 'node:test';  
 import assert from 'node:assert/strict';  
-import { addItem, setQuantity, removeItem, total, summarize, shippingFee } from '../cart.js';
+import { addItem, setQuantity, removeItem, total, summarize, shippingFee, freeShippingRemaining } from '../cart.js';
 
 test('같은 상품을 다시 담으면 수량이 더해짐', () => {  
   let cart = addItem([], 'P01', 1);  
@@ -51,6 +51,14 @@ test('합계는 장바구니가 아니라 기준 상품 가격으로 계산', ()
 test('배송비 경계: 29,999원은 유료, 30,000원은 무료', () => {
   assert.equal(shippingFee(29999), 3000);
   assert.equal(shippingFee(30000), 0);
+});
+
+test('무료배송까지 남은 금액은 배송비를 뺀 상품 금액을 기준으로 계산', () => {
+  const cart = addItem(addItem([], 'P01', 2), 'P03');
+  assert.equal(freeShippingRemaining(summarize(cart, products).subtotal), 1000);
+  assert.equal(freeShippingRemaining(29999), 1);
+  assert.equal(freeShippingRemaining(30000), 0);
+  assert.equal(freeShippingRemaining(36000), 0);
 });
 
 test('예제 주문: 머그컵 2개 + 노트 1개는 배송비 3,000원, 합계 32,000원', () => {

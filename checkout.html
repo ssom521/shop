@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>주문 및 결제 — 바람상점</title>
+    <link rel="icon" href="wind.svg" type="image/svg+xml">
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="store.css">
+    <script type="module" src="checkout.js"></script>
+  </head>
+  <body class="checkout-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="back-link" href="./#catalog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <span>쇼핑 계속하기</span>
+        </a>
+        <a class="brand" href="./" aria-label="Baram 홈">Baram</a>
+        <button class="icon-button" id="open-account" aria-label="로그인" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.45-4.3 3.6-6.8 8.5-6.8s8.05 2.5 8.5 6.8"/></svg>
+          <span>로그인</span>
+        </button>
+      </div>
+    </header>
+    <main class="order">
+      <h1>주문 및 결제</h1>
+      <p class="order-note">주문서 미리보기입니다. 배송 정보는 저장되지 않으며 실제 주문과 결제는 진행되지 않습니다.</p>
+      <div id="order-status" role="status">
+        <p>주문 상품을 확인하고 있습니다.</p>
+        <a class="outline" href="./#catalog" hidden>상품 둘러보기</a>
+      </div>
+      <form id="order-form" hidden autocomplete="off">
+        <div class="order-fields">
+          <section class="order-section">
+            <div class="section-title">
+              <h2>주문자 정보</h2>
+              <span id="member-status">비회원 주문</span>
+            </div>
+            <div class="fields">
+              <label class="field">이름<input id="buyer" type="text" maxlength="30" placeholder="주문하시는 분" required pattern=".*\S.*"></label>
+              <label class="field">이메일<input id="order-email" type="email" maxlength="254" placeholder="name@example.com" required></label>
+            </div>
+          </section>
+          <section class="order-section">
+            <div class="section-title">
+              <h2>배송지</h2>
+              <label class="check"><input id="same-buyer" type="checkbox" checked>주문자와 동일</label>
+            </div>
+            <div class="fields">
+              <label class="field">받는 분<input id="recipient" type="text" maxlength="30" placeholder="받는 분의 이름" required pattern=".*\S.*"></label>
+              <label class="field">연락처<input id="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="13" required pattern="0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}" title="연락처를 지역번호와 함께 입력해 주세요."></label>
+              <div class="address-fields wide">
+                <label class="field">우편번호<input id="zip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="우편번호 5자리를 입력해 주세요." placeholder="5자리" required></label>
+                <label class="field">주소<input id="street" type="text" placeholder="도로명 또는 지번 주소" required maxlength="120" pattern=".*\S.*"></label>
+              </div>
+              <label class="field wide"><span class="sr-only">상세 주소</span><input id="unit" type="text" maxlength="80" placeholder="상세 주소 (선택)"></label>
+              <label class="field wide">배송 요청사항
+                <select id="request">
+                  <option value="">요청사항을 선택해 주세요 (선택)</option>
+                  <option>문 앞에 놓아 주세요.</option>
+                  <option>배송 전에 연락 주세요.</option>
+                  <option>경비실에 맡겨 주세요.</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+              </label>
+              <label class="field wide" hidden><span class="sr-only">배송 요청사항 직접 입력</span><input id="custom-request" maxlength="80" placeholder="배송 요청사항을 적어 주세요."></label>
+            </div>
+          </section>
+          <section class="order-section">
+            <div class="section-title">
+              <h2>선물 메시지</h2>
+              <label class="check"><input type="checkbox" id="send-gift">메시지 쓰기</label>
+            </div>
+            <div id="gift" hidden>
+              <div class="gift-card">
+                <span class="brand">Baram</span>
+                <p id="gift-preview"></p>
+              </div>
+              <label class="field">
+                <span>카드에 담을 말 <output id="gift-length" for="gift-text">0 / 80</output></span>
+                <textarea id="gift-text" maxlength="80" rows="3" placeholder="소중한 사람에게 짧은 안부를 남겨 보세요."></textarea>
+              </label>
+            </div>
+          </section>
+          <section class="order-section">
+            <div class="section-title"><h2 id="method-title">결제 수단</h2></div>
+            <div class="methods" role="radiogroup" aria-labelledby="method-title">
+              <label><input type="radio" name="method" value="신용·체크카드" checked>신용·체크카드</label>
+              <label><input type="radio" name="method" value="간편결제">간편결제</label>
+              <label><input type="radio" name="method" value="계좌이체">계좌이체</label>
+            </div>
+          </section>
+        </div>
+        <aside class="order-summary" aria-labelledby="summary-title">
+          <div class="order-products">
+            <div class="section-title">
+              <h2 id="summary-title">주문 상품 <span id="pieces"></span></h2>
+              <a class="text-link" href="./#cart" id="edit-cart">장바구니 수정</a>
+              <div class="cart-quantity" id="direct-quantity" hidden>
+                <button type="button" id="order-minus" aria-label="수량 줄이기">−</button>
+                <output id="order-count" aria-label="구매 수량"></output>
+                <button type="button" id="order-plus" aria-label="수량 늘리기">+</button>
+              </div>
+            </div>
+            <ul id="order-items"></ul>
+          </div>
+          <dl class="payment-totals" aria-live="polite">
+            <div><dt>상품 금액</dt><dd id="subtotal"></dd></div>
+            <div><dt>배송비</dt><dd id="shipping"></dd></div>
+            <div><dt>결제 예정 금액</dt><dd id="payable"></dd></div>
+          </dl>
+          <button class="filled" type="submit">주문 내용 확인</button>
+          <div id="order-review" tabindex="-1" hidden>
+            <h3>입력 내용을 확인해 주세요</h3>
+            <p id="review-delivery"></p>
+            <p id="review-message"></p>
+            <p id="review-payment"></p>
+            <button type="button" id="revise" class="text-link">수정하기</button>
+          </div>
+        </aside>
+      </form>
+    </main>
+    <template id="order-item">
+      <li>
+        <img alt="">
+        <div><h3></h3><span></span></div>
+        <strong></strong>
+      </li>
+    </template>
+  </body>
+</html>

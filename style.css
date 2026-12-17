@@ -220,9 +220,11 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
 /* 기획전 */
 .hero {
   --slide-time: 8s;
+  --quiet-time: 2.8s;
+  --controls-delay: calc(var(--quiet-time) + 1s);
   position: relative;
   isolation: isolate;
-  height: clamp(max(340px, 33vw), 56svh, 38vw);
+  height: clamp(max(340px, 36vw), 56svh, 38vw);
   background: #34271f;
   color: #fff;
   overflow: hidden;
@@ -231,13 +233,19 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
 .slide, .slide picture, .slide img { position: absolute; inset: 0; height: 100%; width: 100%; }
 .slide { display: grid; place-items: center; opacity: 0; transition: opacity 950ms ease-in-out; }
 .slide.is-active { opacity: 1; z-index: 1; }
-.slide picture { z-index: -1; }
+.slide picture, .sun-shadows { z-index: -1; }
+.sun-shadows { display: none; }
 .slide img { object-position: 50% 60%; }
 .hero.is-paused .slide, .slide.is-leaving { --play: paused; }
-.slide:is(.is-active, .is-leaving) picture {
+.slide.is-leaving.skip-copy .hero-copy { visibility: hidden; }
+.slide:is(.is-active, .is-leaving) :is(picture, .sun-shadows) {
   animation: photograph var(--slide-time) linear both var(--play, running);
 }
-#home-slide picture { transform-origin: 54% 70%; }
+#home-slide :is(picture, .sun-shadows) {
+  --zoom: 1.043;
+  transform-origin: 54% 55%;
+  animation-duration: calc(var(--slide-time) + var(--controls-delay));
+}
 #table-slide picture { animation-direction: reverse; }
 #living-slide picture { transform-origin: 45% 66%; }
 
@@ -249,7 +257,7 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
       --ratio: calc(2041 / 770);
       --crop: 60%;
     }
-    .slide picture {
+    .slide picture, .sun-shadows {
       inset: var(--crop) auto auto 50%;
       translate: -50% calc(-1 * var(--crop));
       width: max(100%, 100cqh * var(--ratio));
@@ -271,6 +279,13 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
     #home-slide {
       --ratio: calc(2042 / 770);
       --photo: url("images/breeze.jpg");
+      --sway: 2.5deg;
+    }
+    @media (min-width: 961px) {
+      #home-slide { --crop: 45%; }
+    }
+    #home-slide picture::before, #home-slide picture::after {
+      animation-iteration-count: infinite;
     }
     #home-slide picture {
       background: var(--photo) center / 100% 100% no-repeat;
@@ -294,6 +309,45 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
       mask-image:
         radial-gradient(ellipse 10% 15% at 69.9% 16%, black 83%, transparent),
         radial-gradient(ellipse 7.3% 11% at 63.8% 26.5%, black 81%, transparent);
+    }
+
+    /* 햇빛이 닿는 벽, 의자와 커튼에 서로 다른 거리의 나뭇잎 그림자를 드리웁니다. */
+    .slide:is(.is-active, .is-leaving) .sun-shadows {
+      display: block;
+      position: absolute;
+      overflow: hidden;
+    }
+    .sun-shadows svg {
+      position: absolute;
+      height: auto;
+      aspect-ratio: 2;
+      overflow: visible;
+      fill: currentColor;
+      color: #251509;
+      filter: blur(0.55cqw);
+      transform-origin: left 80%;
+      animation: canopy 7.8s ease-in-out infinite var(--play, running);
+    }
+    .sun-shadows .wall { left: -4%; top: -11%; width: 37%; }
+    .sun-shadows .seat {
+      left: 3%;
+      top: 80%;
+      width: 32%;
+      scale: 1 0.62;
+      animation-duration: 8.5s;
+      animation-delay: -0.6s;
+    }
+    .sun-shadows .curtain {
+      right: -7%;
+      top: 23%;
+      width: 26%;
+      scale: -1 1;
+      transform-origin: center;
+      filter: blur(0.85cqw);
+      fill-opacity: 0.48;
+      stroke-opacity: 0.48;
+      animation-duration: 9s;
+      animation-direction: reverse;
     }
 
     /* 식탁에는 창밖의 나뭇잎 사이로 드는 빛만 살짝 바뀝니다. */
@@ -339,7 +393,12 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
       #home-slide {
         --ratio: calc(1122 / 1402);
         --photo: url("images/breeze-mobile.jpg");
+        --sway: 3.4deg;
       }
+      .sun-shadows svg { filter: blur(0.9cqw); }
+      .sun-shadows .wall { left: -5%; top: 42%; width: 46%; }
+      .sun-shadows .seat { left: -6%; top: 85%; width: 65%; }
+      .sun-shadows .curtain { top: 36%; right: -17%; width: 34%; filter: blur(1.1cqw); }
       #home-slide img {
         clip-path: polygon(61% 74.5%, 64.8% 74.5%, 66.3% 74.8%, 66.3% 79%, 61% 79%);
       }
@@ -373,19 +432,25 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
 }
 @keyframes photograph {
   from { transform: scale(1); }
-  to { transform: scale(1.014); }
+  to { transform: scale(var(--zoom, 1.014)); }
 }
 @keyframes linen {
   0%, 100% { transform: perspective(25cqw) rotateY(1deg); }
-  26% { transform: perspective(25cqw) rotateY(15deg); }
+  24% { transform: perspective(25cqw) rotateY(20deg) translateY(-0.42%); }
   49% { transform: perspective(25cqw) rotateY(3deg); }
-  72% { transform: perspective(25cqw) rotateY(11deg); }
+  74% { transform: perspective(25cqw) rotateY(14deg) translateY(-0.25%); }
 }
 @keyframes leaves {
   0%, 100% { transform: perspective(65cqw) rotateZ(0deg) rotateX(0deg); }
-  30% { transform: perspective(65cqw) rotateZ(1.28deg) rotateX(-3deg); }
+  30% { transform: perspective(65cqw) rotateZ(var(--sway, 1.28deg)) rotateX(-3deg); }
   53% { transform: perspective(65cqw) rotateZ(0.18deg) rotateX(1deg); }
-  77% { transform: perspective(65cqw) rotateZ(0.86deg) rotateX(-2deg); }
+  77% { transform: perspective(65cqw) rotateZ(calc(0.67 * var(--sway, 1.28deg))) rotateX(-2deg); }
+}
+@keyframes canopy {
+  0%, 100% { transform: translate(-2%, 1%) rotate(-4deg); opacity: 0.2; }
+  32% { transform: translate(4%, -2%) rotate(3deg); opacity: 0.4; }
+  55% { transform: translate(-1%, 1%) rotate(-2deg); opacity: 0.16; }
+  80% { transform: translate(2%, -1%) rotate(1deg); opacity: 0.31; }
 }
 @keyframes shade {
   0%, 100% { transform: rotate(-4deg); opacity: 0.06; }
@@ -485,6 +550,34 @@ button[aria-pressed="true"] use[href="#icon-heart"] { fill: currentColor; }
 .playback svg { width: 15px; height: 15px; }
 .playback .play, .is-paused .playback .pause { display: none; }
 .is-paused .playback .play { display: initial; }
+
+/* 처음 방문하거나 상단 로고를 눌렀을 때만 사진에서 시작합니다. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero.is-preparing :is(.hero-copy, .prev, .next, .hero-controls) { visibility: hidden; }
+  .hero.is-preparing :is(.slide, .hero-copy) { transition: none; }
+  .hero.is-preparing :is(picture, .sun-shadows, .sun-shadows svg),
+  .hero.is-preparing picture::before, .hero.is-preparing picture::after,
+  .hero.is-preparing .slide-indicators button::after { animation: none; }
+
+  .hero.is-opening #home-slide .hero-copy { transition: none; }
+  .hero.is-opening #home-slide .hero-copy > *,
+  .hero.is-opening :is(.prev, .next, .hero-controls) {
+    animation: morning-reveal 1.6s cubic-bezier(0.32, 0, 0.2, 1) var(--controls-delay) backwards;
+  }
+  .hero.is-opening #home-slide .hero-copy > * {
+    --rise: 10px;
+    animation-delay: var(--quiet-time);
+  }
+  .hero.is-opening #home-slide .hero-copy h2 { animation-delay: calc(var(--quiet-time) + 0.2s); }
+  .hero.is-opening #home-slide .hero-copy a { animation-delay: calc(var(--quiet-time) + 0.55s); }
+  .hero.is-opening .slide-indicators [aria-pressed="true"]::after { animation-delay: var(--controls-delay); }
+  .hero.is-opening.is-away #home-slide .hero-copy > *,
+  .hero.is-opening.is-away :is(.prev, .next, .hero-controls) { animation-play-state: paused; }
+}
+@keyframes morning-reveal {
+  from { visibility: hidden; opacity: 0; transform: translateY(var(--rise, 0)); }
+  to { visibility: visible; opacity: 1; transform: translateY(0); }
+}
 
 /* 상품 탐색 */
 #catalog { padding-top: 40px; outline: none; }

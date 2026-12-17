@@ -1,6 +1,8 @@
 import { MAX_QTY, MIN_QTY } from "./cart.js";
 import { setupCart } from "./cart-panel.js";
 import { filterProducts } from "./search.js";
+import { setupAccount } from "./account.js";
+import { formatPrice, recentProducts, relatedProducts } from "./shop-tools.js";
 
 const catalog = document.querySelector("#catalog");
 const list = document.querySelector("#products");
@@ -20,17 +22,16 @@ const detailMessage = detail.querySelector(".detail-message");
 const toast = document.querySelector("#toast");
 const savedKey = "baram-saved";
 const saved = new Set();
+const recentKey = "baram-recent";
+let recent = [];
 let products = [];
 let category = "";
 let savedOnly = false;
+let savedChanged = false;
 let collectionIds = null;
 let cart;
 let selected;
 let toastTimer;
-
-function formatPrice(price) {
-  return `${price.toLocaleString("ko-KR")}원`;
-}
 
 function notify(text, showCart = false) {
   if (detail.open) {
@@ -95,19 +96,23 @@ document.querySelector("[data-about]").addEventListener("click", () => {
   about.scrollTop = 0;
 });
 
-// 사진과 진행 막대가 같은 시간 동안 움직입니다. 멈춘 뒤에는 그 지점부터 이어집니다.
+// 첫 사진을 먼저 보여 주고, 진행 막대가 나타나면 8초를 셉니다.
 const hero = document.querySelector(".hero");
 const slides = [...hero.querySelectorAll(".slide")];
+const homePhoto = slides[0].querySelector("img");
+const heroControls = hero.querySelector(".hero-controls");
 const indicators = hero.querySelectorAll(".slide-indicators button");
 const playback = hero.querySelector(".playback");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let autoplay = !reducedMotion.matches;
 let heroVisible = true;
 let currentSlide = 0;
+let photoOnly = false;
 
 function syncPlayback() {
-  const paused = !autoplay || !heroVisible || document.hidden || document.querySelector("dialog[open]");
-  hero.classList.toggle("is-paused", Boolean(paused));
+  const hidden = !heroVisible || document.hidden || Boolean(document.querySelector("dialog[open]"));
+  hero.classList.toggle("is-away", hidden);
+  hero.classList.toggle("is-paused", (!autoplay && !photoOnly) || hidden);
   playback.setAttribute("aria-label", autoplay ? "배너 자동 재생 일시 정지" : "배너 자동 재생 시작");
 }
 
@@ -115,10 +120,15 @@ function showSlide(index, automatic = false) {
   const previous = slides[currentSlide];
   currentSlide = (index + slides.length) % slides.length;
   if (previous === slides[currentSlide]) return;
+  // 도입 중 옆으로 넘길 때 아직 나타나지 않은 문구가 잠깐 비치지 않도록 합니다.
+  previous.classList.toggle("skip-copy", photoOnly);
+  photoOnly = false;
+  syncPlayback();
+  hero.classList.remove("is-preparing", "is-opening");
   previous.classList.add("is-leaving");
   slides.forEach((slide, i) => {
     const active = currentSlide === i;
-    if (active) slide.classList.remove("is-leaving");
+    if (active) slide.classList.remove("is-leaving", "skip-copy");
     slide.classList.toggle("is-active", active);
     slide.inert = !active;
     indicators[i].setAttribute("aria-pressed", String(active));
@@ -127,6 +137,43 @@ function showSlide(index, automatic = false) {
     document.querySelector("#slide-status").textContent = slides[currentSlide].querySelector("h2").textContent;
   }
 }
+
+function beginOpening() {
+  if (!hero.classList.contains("is-preparing")) return;
+  if (reducedMotion.matches || !homePhoto.naturalWidth) {
+    hero.classList.remove("is-preparing");
+    return;
+  }
+  // 같은 사진에서 로고를 다시 눌러도 이전 진행 막대와 움직임을 처음부터 시작합니다.
+  void hero.offsetWidth;
+  hero.classList.replace("is-preparing", "is-opening");
+  photoOnly = true;
+  syncPlayback();
+}
+
+// 일시 정지 상태에서 로고를 눌러도 첫 장면만 재생하고 자동 전환은 켜지 않습니다.
+heroControls.addEventListener("animationstart", (event) => {
+  if (event.target !== heroControls || event.animationName !== "morning-reveal") return;
+  photoOnly = false;
+  syncPlayback();
+});
+
+if ((location.hash && location.hash !== "#top") || reducedMotion.matches) {
+  hero.classList.remove("is-preparing");
+}
+// 화면 회전으로 사진이 교체되는 도중 로고를 누른 경우에도 새 사진을 기다립니다.
+homePhoto.addEventListener("load", beginOpening);
+homePhoto.addEventListener("error", beginOpening);
+if (homePhoto.complete) beginOpening();
+
+document.querySelector(".site-header .brand").addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  showSlide(0, true);
+  slides.forEach(slide => slide.classList.remove("is-leaving"));
+  hero.classList.remove("is-opening");
+  hero.classList.add("is-preparing");
+  if (homePhoto.complete) beginOpening();
+});
 
 hero.addEventListener("transitionend", (event) => {
   if (event.target.matches(".slide.is-leaving") && event.propertyName === "opacity") {
@@ -150,6 +197,10 @@ hero.addEventListener("focusin", (event) => {
 });
 reducedMotion.addEventListener("change", () => {
   autoplay = !reducedMotion.matches;
+  if (reducedMotion.matches) {
+    photoOnly = false;
+    hero.classList.remove("is-preparing", "is-opening");
+  }
   syncPlayback();
 });
 document.addEventListener("visibilitychange", syncPlayback);
@@ -209,6 +260,7 @@ function toggleSaved(product) {
   if (card) updateHeart(card.querySelector(".save-button"), product);
   if (detail.open) {
     updateHeart(detail.querySelector(".save-button"), product);
+    savedChanged = true;
   } else if (savedOnly) {
     const next = card.nextElementSibling || card.previousElementSibling;
     card.remove();
@@ -217,8 +269,54 @@ function toggleSaved(product) {
   }
 }
 
+function fillShelf(list, items) {
+  list.replaceChildren();
+  for (const product of items) {
+    const li = document.createElement("li");
+    li.dataset.id = product.id;
+    const button = document.createElement("button");
+    button.setAttribute("aria-haspopup", "dialog");
+    const photo = document.createElement("img");
+    photo.alt = "";
+    photo.src = product.image;
+    photo.loading = "lazy";
+    const name = document.createElement("span");
+    name.textContent = product.name;
+    const price = document.createElement("span");
+    price.textContent = formatPrice(product.price);
+    button.append(photo, name, price);
+    button.addEventListener("click", () => showDetails(product));
+    li.append(button);
+    list.append(li);
+  }
+}
+
+function renderRecent() {
+  const empty = !recent.length;
+  document.querySelector("#recent").hidden = empty;
+  document.querySelector(".recent-link").hidden = empty;
+  fillShelf(document.querySelector("#recent-list"), recent);
+}
+
+function saveRecent(items) {
+  recent = items;
+  try {
+    localStorage.setItem(recentKey, JSON.stringify(recent.map(item => item.id)));
+  } catch {
+    notify("최근 본 상품 변경 사항을 저장할 수 없습니다.");
+  }
+}
+
+document.querySelector("#clear-recent").addEventListener("click", () => {
+  saveRecent([]);
+  renderRecent();
+  catalog.focus({ preventScroll: true });
+});
+
 function setDetailQuantity(value) {
   detailCount.value = String(value);
+  const query = new URLSearchParams({ product: selected.id, qty: value });
+  document.querySelector("#buy-now").href = `checkout.html?${query}`;
   document.querySelector("#detail-minus").disabled = value <= MIN_QTY;
   document.querySelector("#detail-plus").disabled = value >= MAX_QTY;
   detailMessage.textContent = "";
@@ -226,6 +324,7 @@ function setDetailQuantity(value) {
 
 function showDetails(product) {
   selected = product;
+  saveRecent(recentProducts([product.id, ...recent.map(item => item.id)], products));
   detail.querySelector("img").src = product.image;
   detail.querySelector(".detail-category").textContent = product.category;
   detail.querySelector("h2").textContent = product.name;
@@ -233,7 +332,10 @@ function showDetails(product) {
   detail.querySelector(".detail-description").textContent = product.description;
   updateHeart(detail.querySelector(".save-button"), product);
   setDetailQuantity(MIN_QTY);
-  openPanel(detail);
+  fillShelf(document.querySelector("#related-list"), relatedProducts(product, products));
+  if (!detail.open) openPanel(detail);
+  else detail.querySelector("[data-close]").focus({ preventScroll: true });
+  detail.scrollTop = 0;
 }
 
 document.querySelector("#detail-minus").addEventListener("click", () => {
@@ -244,10 +346,21 @@ document.querySelector("#detail-plus").addEventListener("click", () => {
 });
 detail.querySelector(".save-button").addEventListener("click", () => toggleSaved(selected));
 detail.addEventListener("close", () => {
-  if (savedOnly && !saved.has(selected.id)) {
-    renderProducts();
-    catalog.focus({ preventScroll: true });
+  const source = document.activeElement.closest("[data-id]");
+  const fromRecent = source?.closest("#recent-list");
+  renderRecent();
+  if (fromRecent) {
+    const match = [...fromRecent.children].find(item => item.dataset.id === source.dataset.id);
+    (match || fromRecent.firstElementChild)?.querySelector("button").focus({ preventScroll: true });
   }
+  if (savedOnly && savedChanged) {
+    renderProducts();
+    if (source && !fromRecent) {
+      const match = [...list.children].find(item => item.dataset.id === source.dataset.id);
+      (match?.querySelector(".product-art") || catalog).focus({ preventScroll: true });
+    }
+  }
+  savedChanged = false;
 });
 document.querySelector("#detail-add").addEventListener("click", () => {
   detailMessage.textContent = "";
@@ -262,6 +375,7 @@ document.querySelector("#detail-add").addEventListener("click", () => {
 function createCard(product, index) {
   const card = template.content.firstElementChild.cloneNode(true);
   card.dataset.id = product.id;
+  card.querySelector(".new-label").hidden = !product.isNew;
   const art = card.querySelector(".product-art");
   const image = art.querySelector("img");
   image.loading = index < 4 ? "eager" : "lazy";
@@ -313,7 +427,7 @@ const reveal = new IntersectionObserver((entries) => {
 function renderProducts(animate = false) {
   if (!cart) return;
   const results = filterProducts(products, search.value).filter((product) =>
-    (!category || product.category === category)
+    (!category || (category === "신상품" ? product.isNew : product.category === category))
     && (!savedOnly || saved.has(product.id))
     && (!collectionIds || collectionIds.includes(product.id))
   );
@@ -352,7 +466,7 @@ function setView(nextCategory = "", { savedView = false, searching = false, coll
 }
 
 function setupCategories() {
-  const categories = ["", ...new Set(products.map((product) => product.category))];
+  const categories = ["", "신상품", ...new Set(products.map((product) => product.category))];
   for (const group of document.querySelectorAll(".categories")) {
     for (const value of categories) {
       const button = document.createElement("button");
@@ -362,6 +476,8 @@ function setupCategories() {
       group.append(button);
     }
   }
+  const recentLink = document.querySelector(".recent-link");
+  menu.querySelector(".categories").append(recentLink);
 }
 
 document.querySelectorAll("[data-collection]").forEach((collection) => {
@@ -423,11 +539,22 @@ async function loadProducts() {
       return;
     }
     products = data.filter(isDisplayableProduct);
+    try {
+      recent = recentProducts(JSON.parse(localStorage.getItem(recentKey) || "[]"), products);
+      renderRecent();
+    } catch {
+      recent = [];
+    }
     restoreSaved();
     setupCategories();
     cart = setupCart(products, { notify, openPanel });
     cartButton.disabled = false;
     renderProducts(true);
+    if (location.hash === "#cart") cartButton.click();
+    if (location.hash === "#saved") setView("", { savedView: true });
+    if (location.hash === "#cart" || location.hash === "#saved") {
+      history.replaceState(null, "", location.pathname);
+    }
   } catch (error) {
     console.error("상품 데이터를 불러오지 못했습니다.", error);
     message.textContent = "상품을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
@@ -436,4 +563,12 @@ async function loadProducts() {
   }
 }
 
+setupAccount({
+  showPanel: openPanel,
+  onClose: syncPlayback,
+  onNavigate: key => {
+    if (key === "cart") cartButton.click();
+    else setView("", { savedView: true });
+  },
+});
 loadProducts();

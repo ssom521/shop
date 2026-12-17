@@ -5,9 +5,19 @@
     "description": "크림색 안쪽과 차분한 세이지 빛이 어우러진 머그컵입니다. 둥근 손잡이에 손을 걸고 아침의 첫 잔을 즐겨 보세요."
   },
   {
+    "id": "P17", "name": "월넛 손잡이 도마", "price": 32000, "isNew": true,
+    "category": "키친", "image": "images/board.jpg",
+    "description": "짙은 호두나무 결을 따라 손잡이가 이어지는 도마입니다. 빵 한 조각과 과일을 썰어 그대로 식탁에 올려 보세요."
+  },
+  {
     "id": "P04", "name": "버섯 무드등", "price": 42000,
     "category": "리빙", "image": "images/lamp.jpg",
     "description": "둥근 갓 아래로 따뜻한 빛이 퍼지는 크림색 무드등입니다. 침대 곁이나 작은 선반 위에 놓아 보세요."
+  },
+  {
+    "id": "P21", "name": "우드 원목 의자", "price": 89000, "isNew": true,
+    "category": "리빙", "image": "images/chair.jpg",
+    "description": "밝은 오크빛 나뭇결과 부드럽게 휘어진 등받이가 돋보이는 원목 의자입니다. 아침에는 식탁에서 차를 마시고, 저녁에는 창가 책상으로 의자를 옮겨 보세요."
   },
   {
     "id": "P05", "name": "올리브 유리 화병", "price": 24000,
@@ -25,6 +35,11 @@
     "description": "호박빛 유리 찻잔과 같은 빛깔의 받침을 한 쌍으로 구성했습니다. 차를 따를 때마다 빛에 비치는 색을 감상해 보세요."
   },
   {
+    "id": "P19", "name": "주름 유리 카라페", "price": 18000, "isNew": true,
+    "category": "키친", "image": "images/carafe.jpg",
+    "description": "세로로 난 가는 주름 사이로 빛이 비치는 유리 물병입니다. 하루를 시작하기 전 맑은 물을 채워 자주 앉는 자리에 두세요."
+  },
+  {
     "id": "P03", "name": "노트", "price": 5000,
     "category": "문구", "image": "images/note_photo.png",
     "description": "살구색 표지에 연한 초록색 밴드를 더한 노트입니다. 장보기 목록부터 잠들기 전 떠오른 생각까지 한 권에 담아 보세요."
@@ -38,6 +53,11 @@
     "id": "P02", "name": "에코백", "price": 18000,
     "category": "데일리", "image": "images/tote.jpg",
     "description": "긴 손잡이를 달아 어깨에 멜 수 있는 내추럴 컬러 에코백입니다. 현관에 걸어 두었다가 동네 산책이나 장을 볼 때 챙겨 보세요."
+  },
+  {
+    "id": "P20", "name": "스트라이프 키친 크로스", "price": 8500, "isNew": true,
+    "category": "키친", "image": "images/cloth.jpg",
+    "description": "크림색 바탕에 갈색 줄무늬가 놓인 주방용 천입니다. 씻은 그릇을 올려두거나 반으로 접어 한 사람의 식탁을 꾸며 보세요."
   },
   {
     "id": "P09", "name": "1인 도자기 식기 세트", "price": 22000,

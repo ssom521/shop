@@ -1,5 +1,8 @@
-import { addItem, removeItem, setQuantity, summarize, total, MIN_QTY, MAX_QTY } from "./cart.js";
-import { loadCart, saveCart } from "./storage.js";
+import {
+  addItem, removeItem, setQuantity, summarize, total, freeShippingRemaining,
+  FREE_SHIPPING_MIN, MIN_QTY, MAX_QTY,
+} from "./cart.js";
+import { loadCart, saveCart, STORAGE_KEY } from "./storage.js";
 
 const formatPrice = (value) => `${value.toLocaleString("ko-KR")}원`;
 
@@ -22,16 +25,32 @@ export function setupCart(products, { notify, openPanel }) {
   const panel = document.querySelector("#cart-section");
   const list = document.querySelector("#cart");
   const errorMessage = document.querySelector("#cart-error");
+  const checkout = document.querySelector("#go-checkout");
+  const progress = document.querySelector("#shipping-progress");
+  progress.max = FREE_SHIPPING_MIN;
   const empty = element("li", "cart-empty", "장바구니가 비어 있습니다.");
   const rows = new Map();
+  const saveError = "장바구니를 저장하지 못해 주문서를 열 수 없습니다. 브라우저 저장 설정과 남은 공간을 확인해 주세요.";
   let cart = [];
+  let saved = true;
 
-  try {
-    const restored = loadCart(localStorage, products);
-    cart = restored.cart;
-    if (restored.warning) notify(restored.warning);
-  } catch {
-    notify("저장된 장바구니를 불러오지 못했습니다.");
+  function restore() {
+    // 저장에 실패한 현재 화면의 변경 사항을 이전 값으로 덮어쓰지 않습니다.
+    if (!saved) return;
+    try {
+      const restored = loadCart(localStorage, products);
+      if (restored.cart.length !== cart.length ||
+          restored.cart.some((item, i) => item.productId !== cart[i].productId)) {
+        rows.clear();
+        list.replaceChildren();
+      }
+      cart = restored.cart;
+      errorMessage.textContent = "";
+      if (restored.warning) notify(restored.warning);
+    } catch {
+      notify("저장된 장바구니를 불러오지 못했습니다.");
+    }
+    render();
   }
 
   function update(change) {
@@ -47,14 +66,15 @@ export function setupCart(products, { notify, openPanel }) {
       return false;
     }
 
-    render();
     try {
       saveCart(localStorage, cart);
+      saved = true;
     } catch {
-      const message = "장바구니를 저장할 수 없어 새로고침하면 변경 내용이 사라집니다.";
-      if (panel.open) errorMessage.textContent = message;
-      notify(message);
+      saved = false;
+      errorMessage.textContent = saveError;
+      if (!panel.open) notify(saveError);
     }
+    render();
     return true;
   }
 
@@ -137,6 +157,13 @@ export function setupCart(products, { notify, openPanel }) {
     document.querySelector("#cart-count").textContent = String(count);
     trigger.setAttribute("aria-label", `장바구니, ${count}개`);
     const totals = summarize(cart, products);
+    const remaining = freeShippingRemaining(totals.subtotal);
+    document.querySelector("#shipping-guide").hidden = cart.length === 0;
+    document.querySelector("#shipping-message").textContent = remaining
+      ? `${formatPrice(remaining)} 더 담으면 무료배송`
+      : "무료배송이 적용됩니다.";
+    progress.value = Math.min(totals.subtotal, FREE_SHIPPING_MIN);
+    checkout.hidden = cart.length === 0 || !saved;
     document.querySelector("#cart-totals").hidden = cart.length === 0;
     document.querySelector("#subtotal").textContent = formatPrice(totals.subtotal);
     document.querySelector("#shipping").textContent = formatPrice(totals.shipping);
@@ -144,10 +171,16 @@ export function setupCart(products, { notify, openPanel }) {
   }
 
   trigger.addEventListener("click", () => {
-    errorMessage.textContent = "";
+    errorMessage.textContent = saved ? "" : saveError;
     openPanel(panel);
   });
-  render();
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) restore();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restore();
+  });
+  restore();
   return {
     add(product, quantity = 1) {
       return update(() => addItem(cart, product.id, quantity));

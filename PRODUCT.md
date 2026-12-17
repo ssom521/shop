@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS, JavaScript modules, and a local JSON catalog.
+HTML, CSS, JavaScript modules, a local JSON catalog, and a loopback Node.js server with SQLite for accounts.
 
 ## Users
 
@@ -24,7 +24,7 @@ A photography-led collection of living, kitchen, stationery, and daily goods for
 
 ## Capabilities and Constraints
 
-The home page loads products from `products.json`. Customers can filter, search, sort, view details, save favorites, and manage a local cart. This educational store does not process orders or payments.
+The home page loads products from `products.json`. Customers can filter, search, sort, view details and related items, save favorites, revisit recent products, and manage a local cart. The local server supports signup and sign-in. Guests and members can preview checkout for a single product or a cart. This educational store does not process orders or payments.
 
 ## Brand Commitments
 

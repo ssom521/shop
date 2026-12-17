@@ -8,18 +8,24 @@
     <link rel="icon" href="wind.svg" type="image/svg+xml">
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="store.css">
     <script type="module" src="app.js"></script>
   </head>
   <body id="top">
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="icon-wind" viewBox="0 0 44 29"><path fill="currentColor" stroke="none" d="M1 16C6 8 11 4.5 18 4.5C24 4.5 28 7.6 33.2 7.6C37 7.6 40.6 5.7 44 2C40.3 10 35.5 13.2 29.2 13.2C23 13.2 19.2 10 13.7 10C9 10 5.8 11.5 1 16ZM0 26.5C4.5 18.4 9.6 15.3 15.6 15.3C21 15.3 25 18.4 30 18.4C34 18.4 37.3 16.5 41.5 12.5C37.5 21.1 32.6 24.2 27 24.2C21.2 24.2 16.9 20.9 11.9 20.9C7.8 20.9 4.1 22.7 0 26.5Z"/></symbol>
       <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.7"/><path d="m16.35 16.35 5 5"/></symbol>
+      <symbol id="icon-account" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.45-4.3 3.6-6.8 8.5-6.8s8.05 2.5 8.5 6.8"/></symbol>
       <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.7 4.9a5.7 5.7 0 0 0-8.1 0l-.6.6-.6-.6a5.7 5.7 0 0 0-8.1 8.05L12 21.3l8.7-8.35a5.7 5.7 0 0 0 0-8.05Z"/></symbol>
       <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M4 7.4h16l1 14H3l1-14Z"/><path d="M8.2 9V6a3.8 3.8 0 0 1 7.6 0v3"/></symbol>
       <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
       <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
       <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+      <symbol id="leaf-shade" viewBox="0 0 480 240">
+        <path d="M-20 217Q151 172 245 97T472 26M114 171Q185 156 272 192M227 111Q273 91 349 129M193 133Q174 86 190 30" fill="none" stroke-width="5"/>
+        <path stroke="none" d="M66 190Q65 116 13 93Q-7 161 66 190M84 187Q97 117 151 96Q149 165 84 187M123 170Q94 232 29 248Q52 179 123 170M188 53Q143 52 134 -6Q182 5 188 53M183 92Q194 31 251 23Q236 84 183 92M175 168Q223 121 270 161Q236 186 175 168M201 172Q186 228 122 245Q134 192 201 172M247 184Q301 168 345 212Q285 233 247 184M272 105Q317 51 366 75Q333 119 272 105M305 113Q301 172 358 185Q349 134 305 113M342 125Q402 87 447 135Q401 150 342 125M299 64Q285 17 310 -18Q338 14 299 64M344 46Q386 0 446 -6Q407 46 344 46M394 34Q442 29 493 88Q429 95 394 34"/>
+      </symbol>
       <symbol id="icon-small" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h5.4v5.4H2zM9.3 2h5.4v5.4H9.3zM16.6 2H22v5.4h-5.4zM2 9.3h5.4v5.4H2zM9.3 9.3h5.4v5.4H9.3zM16.6 9.3H22v5.4h-5.4zM2 16.6h5.4V22H2zM9.3 16.6h5.4V22H9.3zM16.6 16.6H22V22h-5.4z"/></symbol>
       <symbol id="icon-large" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.8v8.8H2zM13.2 2H22v8.8h-8.8zM2 13.2h8.8V22H2zM13.2 13.2H22V22h-8.8z"/></symbol>
     </svg>
@@ -37,6 +43,7 @@
           <a href="#brand">브랜드 소개</a>
           <div id="shop-menu" hidden>
             <div class="categories"></div>
+            <a href="#recent" class="recent-link" hidden>최근 본 상품</a>
             <a href="#collections">컬렉션</a>
             <a href="#brand">브랜드 소개</a>
           </div>
@@ -44,6 +51,7 @@
         <h1><a class="brand" href="#top" aria-label="Baram 홈">Baram</a></h1>
         <div class="tools">
           <button class="icon-button" id="open-search" aria-label="상품 검색" aria-controls="search-form" aria-expanded="false"><svg aria-hidden="true"><use href="#icon-search"></use></svg></button>
+          <button class="icon-button" id="open-account" aria-label="로그인" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-account"></use></svg><span>로그인</span></button>
           <button class="icon-button" id="open-saved" aria-label="찜한 상품" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-heart"></use></svg></button>
           <button class="icon-button" id="open-cart" aria-label="장바구니, 0개" aria-haspopup="dialog" disabled>
             <svg aria-hidden="true"><use href="#icon-bag"></use></svg><span id="cart-count">0</span>
@@ -53,12 +61,17 @@
     </header>
 
     <main>
-      <section class="hero" aria-label="기획전" aria-roledescription="슬라이드" aria-live="off">
+      <section class="hero is-preparing" aria-label="기획전" aria-roledescription="슬라이드" aria-live="off">
         <div class="slide is-active" id="home-slide">
           <picture>
             <source media="(max-width: 700px) and (orientation: portrait)" srcset="images/breeze-mobile.jpg">
             <img src="images/breeze.jpg" alt="나무 안락의자와 올리브색 화병 옆으로 햇빛을 받아 나부끼는 커튼" fetchpriority="high">
           </picture>
+          <div class="sun-shadows" aria-hidden="true">
+            <svg class="wall"><use href="#leaf-shade"></use></svg>
+            <svg class="seat"><use href="#leaf-shade"></use></svg>
+            <svg class="curtain"><use href="#leaf-shade"></use></svg>
+          </div>
           <div class="hero-copy">
             <p lang="en">The Home Collection</p>
             <h2>바람이 머무는 집</h2>
@@ -139,6 +152,14 @@
         <ul id="products" aria-busy="true"></ul>
       </section>
 
+      <section id="recent" aria-labelledby="recent-title" tabindex="-1" hidden>
+        <div class="shelf-heading">
+          <h2 id="recent-title">최근 본 상품</h2>
+          <button class="text-link" id="clear-recent">기록 지우기</button>
+        </div>
+        <ul class="product-shelf" id="recent-list"></ul>
+      </section>
+
       <section id="brand" aria-labelledby="brand-title" tabindex="-1">
         <img src="images/brand.jpg" alt="햇살 드는 창가, 펼친 노트 옆에서 초록색 머그컵을 잡은 손" width="1448" height="1086" loading="lazy">
         <div class="brand-intro">
@@ -155,9 +176,13 @@
       <section id="collections" aria-labelledby="collections-title">
         <h2 id="collections-title">컬렉션</h2>
         <div class="stories">
-          <a href="#catalog" data-collection="P13 P14 P15 P03 P01">
+          <a href="#catalog" data-collection="P13 P21 P14 P15 P03 P01">
             <div><img loading="lazy" src="images/work.jpg" alt="노트와 연필꽂이가 놓인 창가 책상"></div>
             <h3>기록을 위한 책상 <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></h3>
+          </a>
+          <a href="#catalog" data-collection="P17 P20 P10 P19 P09 P07">
+            <div><img loading="lazy" src="images/table-mobile.jpg" alt="나무 식탁에 놓인 찻잔과 배 한 알을 올린 접시"></div>
+            <h3>한 사람의 식탁 <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></h3>
           </a>
           <a href="#catalog" data-collection="P06 P08 P11 P04 P05">
             <div><img loading="lazy" src="images/rest.jpg" alt="줄무늬 쿠션을 올린 의자와 방향제가 놓인 작은 탁자"></div>
@@ -178,6 +203,7 @@
     <template id="product-template">
       <li class="product-card">
         <button class="product-art" aria-haspopup="dialog"><img alt=""></button>
+        <span class="new-label" lang="en" hidden>New</span>
         <button class="save-button icon-button" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-heart"></use></svg></button>
         <div class="product-info">
           <div>
@@ -195,6 +221,10 @@
         <h2 id="cart-title">장바구니</h2>
         <button class="icon-button" type="button" data-close aria-label="장바구니 닫기"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </div>
+      <div id="shipping-guide" hidden>
+        <p id="shipping-message" aria-live="polite"></p>
+        <progress id="shipping-progress" aria-labelledby="shipping-message"></progress>
+      </div>
       <ul id="cart"></ul>
       <div class="cart-bottom">
         <p id="cart-error" role="status"></p>
@@ -203,6 +233,7 @@
           <div><dt>배송비</dt><dd id="shipping"></dd></div>
           <div><dt>합계</dt><dd id="summary"></dd></div>
         </dl>
+        <a class="filled" id="go-checkout" href="checkout.html" hidden>주문하기 <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         <button id="keep-shopping" class="filled" data-close>계속 쇼핑하기</button>
       </div>
     </dialog>
@@ -226,11 +257,16 @@
           </div>
           <div class="detail-actions">
             <button class="save-button icon-button" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-heart"></use></svg></button>
-            <button class="filled" id="detail-add">장바구니 담기</button>
+            <button class="outline" id="detail-add" aria-label="장바구니 담기">장바구니</button>
+            <a class="filled" id="buy-now" href="checkout.html">바로 구매</a>
           </div>
           <p class="detail-message" role="status"></p>
         </div>
       </div>
+      <section class="pairings" aria-labelledby="pairings-title">
+        <h3 id="pairings-title">함께 쓰기 좋은 물건</h3>
+        <ul class="product-shelf" id="related-list"></ul>
+      </section>
     </dialog>
 
     <dialog id="about" aria-labelledby="about-title">

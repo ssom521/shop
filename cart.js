@@ -66,8 +66,12 @@ export function total(lines) {
   }, 0);
 }
 
+export function freeShippingRemaining(subtotal) {
+  return Math.max(0, FREE_SHIPPING_MIN - subtotal);
+}
+
 export function shippingFee(subtotal) {
-  if (subtotal === 0 || subtotal >= FREE_SHIPPING_MIN) {
+  if (subtotal === 0 || freeShippingRemaining(subtotal) === 0) {
     return 0;
   }
 
